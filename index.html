@@ -4,17 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mentoría Tech con Albo | 20+ años de experiencia</title>
-    <meta name="description" content="Mentoría personalizada para desarrolladores en crecimiento, seniors y Tech Leads. 20+ años de experiencia en la industria del software." />
+    <meta name="description" content="Mentoría 1:1 para desarrolladores: no es un curso ni clases. Diagnóstico, plan y action items concretos, con 30 días de follow-up. 20+ años de experiencia." />
     <link rel="canonical" href="https://mentor.dev.ar" />
     <meta property="og:title" content="Mentoría Tech con Albo | 20+ años de experiencia" />
-    <meta property="og:description" content="Sesiones 1:1 con un Tech Leader de 20+ años de experiencia. Para desarrolladores en crecimiento, seniors y Tech Leads." />
+    <meta property="og:description" content="Mentoría 1:1 para desarrolladores: no es un curso ni clases. Diagnóstico, plan y action items concretos, con 30 días de follow-up." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mentor.dev.ar" />
     <meta property="og:image" content="https://mentor.dev.ar/albo.jpg" />
     <meta property="og:locale" content="es_AR" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Mentoría Tech con Albo | 20+ años de experiencia" />
-    <meta name="twitter:description" content="Sesiones 1:1 con un Tech Leader de 20+ años de experiencia. Para desarrolladores en crecimiento, seniors y Tech Leads." />
+    <meta name="twitter:description" content="Mentoría 1:1 para desarrolladores: no es un curso ni clases. Diagnóstico, plan y action items concretos, con 30 días de follow-up." />
     <meta name="twitter:image" content="https://mentor.dev.ar/albo.jpg" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 00 100 100'><text y='.9em' font-size='90'>&#x1F468;&#x200D;&#x1F4BB;</text></svg>" />
 
@@ -275,7 +275,7 @@
         border-top: 1px solid transparent;
         transition: max-height var(--t-std) var(--ease-expo), opacity var(--t-std) var(--ease-expo), border-color var(--t-std);
       }
-      .mobile-menu.open { max-height: 360px; opacity: 1; border-color: var(--border); }
+      .mobile-menu.open { max-height: 520px; opacity: 1; border-color: var(--border); }
       .mobile-menu-inner { padding: 12px 24px 24px; }
       .mobile-menu-links { display: flex; flex-direction: column; gap: 2px; margin-bottom: 16px; }
       .mobile-menu-links a {
@@ -330,13 +330,6 @@
         text-align: center; position: relative; z-index: 1;
       }
       .hero-inner { max-width: 780px; margin: 0 auto; }
-      .badge {
-        display: inline-flex; align-items: center; gap: 8px;
-        background: rgba(94,106,210,0.10); border: 1px solid var(--border-accent);
-        color: rgba(195,200,255,0.9); padding: 6px 16px; border-radius: 100px;
-        font-size: 0.78rem; font-weight: 500; margin-bottom: 28px; letter-spacing: 0.01em;
-        animation: pulse-glow 3.5s ease-in-out infinite;
-      }
       .hero h1 {
         font-size: clamp(2.4rem, 6vw, 4.6rem);
         font-weight: 600; letter-spacing: -0.032em; line-height: 1.08; margin-bottom: 22px;
@@ -441,7 +434,12 @@
         transition: all var(--t-fast) var(--ease-expo);
       }
       .async-item:hover { background: var(--surface-hover); border-color: var(--border-hover); transform: translateX(3px); }
-      .async-item-icon { font-size: 1rem; }
+      .async-item-icon { width: 18px; height: 18px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+      .async-item-icon svg { width: 18px; height: 18px; display: block; }
+      .async-item-icon.wa { color: #4ade80; }
+      .async-item-icon.tg { color: #2aabee; }
+      .async-item-icon.mail { color: var(--fg-muted); }
+      .async-note { margin-top: 12px; font-size: 0.78rem; color: var(--fg-subtle); }
       .async-item span:last-child { font-size: 0.875rem; font-weight: 500; color: var(--fg); }
 
       /* === ABOUT === */
@@ -542,38 +540,63 @@
       .topic-category:hover .topic-item { color: rgba(237,237,239,0.82); }
       .topic-category:hover .topic-item::before { opacity: 1; }
 
+      /* === SESSION INSIDE === */
+      .session-inside { padding: clamp(64px,8vw,96px) 0; position: relative; z-index: 1; }
+      .session-inside .features-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+      .session-note {
+        max-width: 680px; margin: 28px auto 0; text-align: center;
+        color: var(--fg-muted); font-size: 0.95rem; line-height: 1.72;
+      }
+      .session-note strong { color: var(--fg); }
+
       /* === PRICING === */
       .pricing-section { padding: clamp(64px,8vw,96px) 0; position: relative; z-index: 1; }
-      .pricing-hero {
-        max-width: 460px; margin: 0 auto;
-        background: linear-gradient(145deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.018) 100%);
-        border: 1px solid var(--border-accent); border-radius: 20px; padding: 40px;
-        box-shadow: 0 0 0 1px rgba(94,106,210,0.12), 0 8px 60px rgba(0,0,0,0.48), 0 0 120px rgba(94,106,210,0.07);
-        position: relative; overflow: hidden;
+      .pricing-grid {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+        max-width: 880px; margin: 0 auto; align-items: stretch;
       }
-      .pricing-hero::before {
+      .price-card {
+        background: linear-gradient(145deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.015) 100%);
+        border: 1px solid var(--border); border-radius: 20px; padding: 34px;
+        display: flex; flex-direction: column; position: relative;
+        transition: all var(--t-std) var(--ease-expo);
+      }
+      .price-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+      .price-card--featured {
+        border-color: var(--border-accent);
+        box-shadow: 0 0 0 1px rgba(94,106,210,0.12), 0 8px 60px rgba(0,0,0,0.4), 0 0 100px rgba(94,106,210,0.06);
+      }
+      .price-card--featured::before {
         content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
         background: linear-gradient(to right, transparent, rgba(94,106,210,0.55), transparent);
       }
-      .offer-badge {
-        display: inline-flex; align-items: center; gap: 6px;
-        background: rgba(94,106,210,0.14); border: 1px solid rgba(94,106,210,0.32);
-        color: rgba(185,190,255,0.95); padding: 6px 16px; border-radius: 100px;
-        font-size: 0.78rem; font-weight: 600; margin-bottom: 24px; letter-spacing: 0.01em;
-        animation: pulse-glow 3.5s ease-in-out infinite;
+      .price-badge {
+        position: absolute; top: 18px; right: 18px;
+        background: rgba(94,106,210,0.16); border: 1px solid rgba(94,106,210,0.34);
+        color: rgba(185,190,255,0.95); padding: 4px 11px; border-radius: 100px;
+        font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em;
       }
-      .price-container { margin-bottom: 28px; }
-      .price-original { font-size: 0.9rem; color: var(--fg-muted); text-decoration: line-through; margin-bottom: 8px; opacity: 0.55; }
-      .price-current {
-        font-size: 3.2rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px;
+      .price-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; color: var(--fg); }
+      .price-amount {
+        font-size: 2.4rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05;
         background: linear-gradient(to bottom, #fff, rgba(255,255,255,0.82));
         -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
       }
-      .price-current small { font-size: 1rem; font-weight: 400; -webkit-text-fill-color: var(--fg-muted); color: var(--fg-muted); }
-      .price-usd { font-size: 0.875rem; color: var(--fg-muted); margin-bottom: 6px; }
-      .price-note { font-size: 0.78rem; color: var(--fg-subtle); line-height: 1.55; }
-      .payment-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
-      .payment-buttons .btn { width: 100%; padding: 14px 20px; font-size: 0.9rem; }
+      .price-amount span { font-size: 0.95rem; font-weight: 400; -webkit-text-fill-color: var(--fg-muted); color: var(--fg-muted); }
+      .price-usd { font-size: 0.85rem; color: var(--fg-muted); margin-top: 4px; }
+      .price-save { font-size: 0.78rem; color: rgba(110,231,160,0.95); margin-top: 8px; font-weight: 500; }
+      .price-desc { color: var(--fg-muted); font-size: 0.9rem; line-height: 1.7; margin-top: 18px; }
+      .price-list { list-style: none; margin: 18px 0 26px; display: flex; flex-direction: column; gap: 9px; }
+      .price-list li { display: flex; gap: 10px; color: var(--fg); font-size: 0.875rem; line-height: 1.6; }
+      .price-list li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+      .price-card .btn { width: 100%; margin-top: auto; padding: 13px 18px; font-size: 0.875rem; }
+      .pricing-guarantee {
+        max-width: 880px; margin: 18px auto 0; padding: 18px 22px;
+        background: rgba(37,211,102,0.06); border: 1px solid rgba(37,211,102,0.24);
+        border-radius: 12px; color: var(--fg-muted); font-size: 0.9rem; line-height: 1.65;
+      }
+      .pricing-guarantee strong { color: rgba(110,231,160,0.95); }
+      .pricing-note { text-align: center; color: var(--fg-subtle); font-size: 0.78rem; line-height: 1.6; margin: 12px auto 0; max-width: 560px; }
 
       /* === CTA FINAL === */
       /* === FAQ === */
@@ -614,7 +637,7 @@
         max-height: 0; overflow: hidden;
         transition: max-height var(--t-std) var(--ease-expo), padding var(--t-std) var(--ease-expo);
       }
-      .faq-item.open .faq-answer { max-height: 200px; }
+      .faq-item.open .faq-answer { max-height: 400px; }
       .faq-answer p {
         padding: 0 24px 20px; color: var(--fg-muted);
         font-size: 0.9rem; line-height: 1.76; border-top: 1px solid var(--border);
@@ -664,11 +687,17 @@
       a:focus-visible, button:focus-visible { outline: 2px solid rgba(94,106,210,0.7); outline-offset: 3px; border-radius: 4px; }
 
       /* === RESPONSIVE === */
+      @media (max-width: 960px) {
+        .header-nav { display: none; }
+        .hamburger { display: flex; }
+      }
       @media (max-width: 768px) {
         .header-nav { display: none; }
         .btn-header-cta { display: none; }
         .hamburger { display: flex; }
         .includes-content { grid-template-columns: 1fr; }
+        .pricing-grid { grid-template-columns: 1fr; }
+        .price-badge { position: static; align-self: flex-start; margin-bottom: 10px; }
         .about-content { grid-template-columns: 1fr; text-align: center; }
         .about-image img { width: 140px; height: 140px; }
         .credentials { justify-content: center; }
@@ -704,7 +733,9 @@
           <a href="https://mentor.dev.ar" class="logo">mentor<span>.dev.ar</span></a>
           <nav class="header-nav" aria-label="Navegación principal">
             <a href="#features">Para quién</a>
-            <a href="#topics">Temas</a>
+            <a href="#topics">Qué trabajamos</a>
+            <a href="#how-it-works">Cómo funciona</a>
+            <a href="#pricing">Precios</a>
             <a href="#faq">FAQ</a>
             <a href="#about">Sobre Albo</a>
           </nav>
@@ -726,10 +757,11 @@
         <div class="mobile-menu-inner">
           <nav class="mobile-menu-links" aria-label="Menú móvil">
             <a href="#features" onclick="closeMobileMenu()">Para quién</a>
-            <a href="#topics"   onclick="closeMobileMenu()">Temas</a>
-            <a href="#faq"      onclick="closeMobileMenu()">FAQ</a>
-            <a href="#about"    onclick="closeMobileMenu()">Sobre Albo</a>
-            <a href="#pricing"  onclick="closeMobileMenu()">Precios</a>
+            <a href="#topics" onclick="closeMobileMenu()">Qué trabajamos</a>
+            <a href="#how-it-works" onclick="closeMobileMenu()">Cómo funciona</a>
+            <a href="#pricing" onclick="closeMobileMenu()">Precios</a>
+            <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+            <a href="#about" onclick="closeMobileMenu()">Sobre Albo</a>
           </nav>
           <div class="mobile-menu-cta">
             <a href="#pricing" onclick="closeMobileMenu(); posthog.capture('cta_click', { method: 'nav', location: 'mobile_menu' })">Reservar sesión</a>
@@ -741,13 +773,11 @@
     <section class="hero" id="main-content">
       <div class="container">
         <div class="hero-inner" id="heroInner">
-          <div class="animate-in">
-            <span class="badge">🚀 Últimas 3 sesiones a precio de lanzamiento</span>
-          </div>
           <h1 class="animate-in delay-1">Mentoría Tech para<br /><span class="accent-text">el próximo nivel</span></h1>
           <p class="hero-subtitle animate-in delay-2">
-            Sesiones 1:1 con un Tech Leader de 20+ años de experiencia. Para
-            desarrolladores en crecimiento, seniors y Tech Leads.
+            Mentoría 1:1 con un Tech Leader de 20+ años de experiencia. No hay
+            clases ni módulos: diagnóstico, plan y action items concretos. Después,
+            30 días de follow-up.
           </p>
           <div class="hero-buttons animate-in delay-3">
             <a href="#pricing" class="btn btn-primary"
@@ -795,6 +825,42 @@
 
     <div class="section-divider" aria-hidden="true"></div>
 
+    <section class="topics" id="topics">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label animate-in">Qué trabajamos</span>
+          <h2 class="section-title animate-in delay-1">Temas que podemos trabajar</h2>
+          <p class="section-subtitle animate-in delay-2">No es un temario: elegimos uno o dos temas según tu objetivo.</p>
+        </div>
+        <div class="topics-categories">
+          <div class="topic-category animate-in delay-1">
+            <h3>Carrera</h3>
+            <div class="topic-item">Transición de dev a Tech Lead</div>
+            <div class="topic-item">Carrera profesional en IT</div>
+            <div class="topic-item">Entrevistas técnicas</div>
+            <div class="topic-item">Negociación salarial</div>
+          </div>
+          <div class="topic-category animate-in delay-2">
+            <h3>Liderazgo</h3>
+            <div class="topic-item">Liderazgo de equipos técnicos</div>
+            <div class="topic-item">Comunicación con stakeholders</div>
+            <div class="topic-item">Gestión de proyectos técnicos</div>
+            <div class="topic-item">Metodologías ágiles (OKRs, Kanban)</div>
+          </div>
+          <div class="topic-category animate-in delay-3">
+            <h3>Técnico</h3>
+            <div class="topic-item">Arquitectura de software</div>
+            <div class="topic-item">Decisiones de stack tecnológico</div>
+            <div class="topic-item">AWS y Cloud Architecture</div>
+            <div class="topic-item">Code review y buenas prácticas</div>
+            <div class="topic-item">Usar IA con criterio: entender lo que te da, no copiar sin entender</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
     <section class="includes" id="includes">
       <div class="container">
         <div class="section-header">
@@ -814,7 +880,7 @@
             </div>
             <div class="include-item animate-in delay-3">
               <span class="include-check" aria-hidden="true">✓</span>
-              <span>Follow-up post sesión</span>
+              <span>Action items concretos con fechas</span>
             </div>
             <div class="include-item animate-in delay-4">
               <span class="include-check" aria-hidden="true">✓</span>
@@ -824,10 +890,20 @@
           <div class="async-box animate-in delay-2">
             <h3>💬 Consultas asincrónicas</h3>
             <div class="async-list">
-              <div class="async-item"><span class="async-item-icon" aria-hidden="true">🎮</span><span>Por Discord</span></div>
-              <div class="async-item"><span class="async-item-icon" aria-hidden="true">💼</span><span>Por Slack</span></div>
-              <div class="async-item"><span class="async-item-icon" aria-hidden="true">📧</span><span>Por mail</span></div>
+              <div class="async-item">
+                <span class="async-item-icon wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+                <span>Por WhatsApp</span>
+              </div>
+              <div class="async-item">
+                <span class="async-item-icon tg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span>
+                <span>Por Telegram</span>
+              </div>
+              <div class="async-item">
+                <span class="async-item-icon mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+                <span>Por mail</span>
+              </div>
             </div>
+            <p class="async-note">Respondo el mismo día.</p>
           </div>
         </div>
       </div>
@@ -835,89 +911,53 @@
 
     <div class="section-divider" aria-hidden="true"></div>
 
-    <section class="pricing-section" id="pricing">
+    <section class="session-inside" id="metodo">
       <div class="container">
         <div class="section-header">
-          <span class="section-label animate-in">Precio</span>
-          <h2 class="section-title animate-in delay-1">Reservá tu sesión</h2>
-          <p class="section-subtitle animate-in delay-2">Últimas 3 sesiones a precio de lanzamiento</p>
+          <span class="section-label animate-in">Método</span>
+          <h2 class="section-title animate-in delay-1">Cómo es una sesión por dentro</h2>
+          <p class="section-subtitle animate-in delay-2">No es una charla motivacional: hay diagnóstico, plan y tareas.</p>
         </div>
-        <div class="pricing-hero animate-in delay-2">
-          <span class="offer-badge">⚡ 70% OFF — Últimas 3 sesiones</span>
-          <div class="price-container">
-            <p class="price-original">$135.000 / USD 100</p>
-            <p class="price-current">$ 40.000 <small>/ sesión</small></p>
-            <p class="price-usd">o USD 30</p>
-            <p class="price-note">Sesión de 1 hora + 1 mes de consultas asincrónicas</p>
+        <div class="features-grid">
+          <div class="card feature-card animate-in delay-1">
+            <div class="feature-icon">🎯</div>
+            <h3>Objetivo</h3>
+            <p>Definimos qué querés lograr y qué te está trabando. Sin objetivo claro, no hay mentoría.</p>
           </div>
-          <div class="payment-buttons">
-            <a href="https://wa.me/5491156234435?text=Hola%20Albo%2C%20quiero%20reservar%20mi%20sesi%C3%B3n%20de%20mentor%C3%ADa%20(%2440.000%20%2F%20USD%2030)"
-               target="_blank" class="btn btn-wa"
-               onclick="posthog.capture('cta_click', { method: 'whatsapp', location: 'pricing' })"
-               aria-label="Reservar por WhatsApp">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Reservar por WhatsApp
-            </a>
+          <div class="card feature-card animate-in delay-2">
+            <div class="feature-icon">🔍</div>
+            <h3>Diagnóstico</h3>
+            <p>Miramos tu código, tu CV y tus decisiones reales. Nada de teoría genérica.</p>
+          </div>
+          <div class="card feature-card animate-in delay-3">
+            <div class="feature-icon">🗺️</div>
+            <h3>Plan</h3>
+            <p>Salís con action items concretos y fechas para ejecutar en las semanas siguientes.</p>
+          </div>
+          <div class="card feature-card animate-in delay-4">
+            <div class="feature-icon">🔁</div>
+            <h3>Follow-up</h3>
+            <p>30 días para revisar qué avanzaste, qué te trabó y si hay que reorientar.</p>
           </div>
         </div>
+        <p class="session-note animate-in delay-2">Esto es coaching: <strong>yo pregunto, ordeno y te señalo dónde estás salteando pasos</strong>. Vos traés el código, las dudas y ejecutás los action items. Las decisiones son tuyas.</p>
       </div>
     </section>
 
     <div class="section-divider" aria-hidden="true"></div>
 
-    <section class="faq" id="faq">
+    <section class="how-it-works" id="how-it-works">
       <div class="container">
         <div class="section-header">
-          <span class="section-label animate-in">FAQ</span>
-          <h2 class="section-title animate-in delay-1">Preguntas frecuentes</h2>
-          <p class="section-subtitle animate-in delay-2">Todo lo que necesitás saber antes de reservar</p>
+          <span class="section-label animate-in">Proceso</span>
+          <h2 class="section-title animate-in delay-1">¿Cómo funciona?</h2>
+          <p class="section-subtitle animate-in delay-2">Cuatro pasos simples para empezar</p>
         </div>
-        <div class="faq-list animate-in delay-1">
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              ¿Qué pasa si no puedo asistir en el horario acordado?
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer">
-              <p>Sin problema. Coordinamos un nuevo horario por WhatsApp, Discord o mail. Lo único que pido es avisarme con al menos 24 horas de anticipación para poder reorganizar la agenda.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              ¿Hay política de devolución?
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer">
-              <p>Si al terminar la sesión sentís que no valió la pena, te devuelvo el 100% del dinero. Sin preguntas.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              ¿Por qué plataforma es la sesión?
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer">
-              <p>Las sesiones son por Google Meet y quedan grabadas, así podés volver a verla cuando quieras. El link lo coordinamos por WhatsApp o mail una vez confirmado el pago.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              ¿Qué tan rápido respondés en el follow-up de 30 días?
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer">
-              <p>Suelo responder el mismo día. Si es una consulta que requiere más tiempo para pensar bien la respuesta, te aviso y la tenés en 24 horas.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              ¿Las sesiones son solo en español?
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer">
-              <p>No, también puedo hacer las sesiones en inglés si lo preferís. Avisame cuando coordinemos el horario.</p>
-            </div>
-          </div>
+        <div class="steps-grid">
+          <div class="step-card animate-in delay-1"><div class="step-number" aria-hidden="true">1</div><h3>Reservá tu sesión</h3><p>Me escribís por WhatsApp, coordinamos horario y medio de pago.</p></div>
+          <div class="step-card animate-in delay-2"><div class="step-number" aria-hidden="true">2</div><h3>Preparamos la sesión</h3><p>Charlamos un poco antes por WhatsApp o mail. Me pasás tu CV/LinkedIn, tu objetivo y qué probaste, para llegar directo al grano.</p></div>
+          <div class="step-card animate-in delay-3"><div class="step-number" aria-hidden="true">3</div><h3>Sesión 1:1</h3><p>Diagnóstico, feedback y plan. Salís con action items con fechas.</p></div>
+          <div class="step-card animate-in delay-4"><div class="step-number" aria-hidden="true">4</div><h3>Follow-up</h3><p>30 días de consultas async por WhatsApp o mail para revisar avance y reorientar.</p></div>
         </div>
       </div>
     </section>
@@ -993,56 +1033,138 @@
 
     <div class="section-divider" aria-hidden="true"></div>
 
-    <section class="how-it-works" id="how-it-works">
+    <section class="pricing-section" id="pricing">
       <div class="container">
         <div class="section-header">
-          <span class="section-label animate-in">Proceso</span>
-          <h2 class="section-title animate-in delay-1">¿Cómo funciona?</h2>
-          <p class="section-subtitle animate-in delay-2">Cuatro pasos simples para empezar</p>
+          <span class="section-label animate-in">Precio</span>
+          <h2 class="section-title animate-in delay-1">Reservá tu sesión</h2>
+          <p class="section-subtitle animate-in delay-2">Sin cursos ni suscripciones raras. Elegí si querés destrabar algo puntual o trabajar un proceso completo.</p>
         </div>
-        <div class="steps-grid">
-          <div class="step-card animate-in delay-1"><div class="step-number" aria-hidden="true">1</div><h3>Reservá tu sesión</h3><p>Elegí tu medio de pago y confirmá tu lugar.</p></div>
-          <div class="step-card animate-in delay-2"><div class="step-number" aria-hidden="true">2</div><h3>Coordinamos horario y objetivos</h3><p>Te contacto para definir qué querés trabajar y agendar la videollamada.</p></div>
-          <div class="step-card animate-in delay-3"><div class="step-number" aria-hidden="true">3</div><h3>Sesión 1:1</h3><p>1 hora de mentoría enfocada en tus objetivos y desafíos.</p></div>
-          <div class="step-card animate-in delay-4"><div class="step-number" aria-hidden="true">4</div><h3>Follow-up</h3><p>30 días de consultas por Discord, Slack o mail después de la sesión.</p></div>
+        <div class="pricing-grid animate-in delay-2">
+          <div class="price-card">
+            <h3>Sesión 1:1</h3>
+            <p class="price-amount">$70.000 <span>ARS</span></p>
+            <p class="price-usd">USD 50</p>
+            <p class="price-desc">Ideal para destrabar un problema puntual, revisar CV/arquitectura o definir tu próximo paso.</p>
+            <ul class="price-list">
+              <li>1 sesión 1:1 de 1 hora por Meet</li>
+              <li>Grabación + action items con fechas</li>
+              <li>30 días de consultas asincrónicas por WhatsApp, Telegram o mail</li>
+            </ul>
+            <a href="https://wa.me/5491156234435?text=Hola%20Albo%2C%20quiero%20reservar%20la%20sesi%C3%B3n%201%3A1%20de%20%2470.000%20ARS%20%28USD%2050%29."
+               target="_blank" class="btn btn-wa"
+               onclick="posthog.capture('cta_click', { method: 'whatsapp', location: 'pricing_single' })"
+               aria-label="Reservar sesión 1:1 por WhatsApp">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Reservar por WhatsApp
+            </a>
+          </div>
+          <div class="price-card price-card--featured">
+            <span class="price-badge">Recomendado</span>
+            <h3>Pack 3 sesiones</h3>
+            <p class="price-amount">$175.000 <span>ARS</span></p>
+            <p class="price-usd">USD 125</p>
+            <p class="price-save">Ahorrás $35.000 / USD 25</p>
+            <p class="price-desc">Ideal para sostener el plan, revisar avances reales y ajustar el rumbo.</p>
+            <ul class="price-list">
+              <li>3 sesiones 1:1 (para usar en hasta 4 meses)</li>
+              <li>Grabaciones + seguimiento de avances</li>
+              <li>Consultas asincrónicas continuas durante todo el proceso</li>
+            </ul>
+            <a href="https://wa.me/5491156234435?text=Hola%20Albo%2C%20quiero%20reservar%20el%20pack%20de%203%20sesiones%20de%20%24175.000%20ARS%20%28USD%20125%29."
+               target="_blank" class="btn btn-wa"
+               onclick="posthog.capture('cta_click', { method: 'whatsapp', location: 'pricing_pack' })"
+               aria-label="Reservar pack de 3 sesiones por WhatsApp">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Reservar pack por WhatsApp
+            </a>
+          </div>
         </div>
+        <div class="pricing-guarantee animate-in delay-3">
+          <p><strong>Garantía 100%:</strong> Si al terminar la primera sesión sentís que no valió la pena, te devuelvo el dinero sin preguntas.</p>
+        </div>
+        <p class="pricing-note animate-in delay-3">Al hacer clic me escribís por WhatsApp, coordinamos día y horario, y te paso los datos para abonar.</p>
       </div>
     </section>
 
     <div class="section-divider" aria-hidden="true"></div>
 
-    <section class="topics" id="topics">
+    <section class="faq" id="faq">
       <div class="container">
         <div class="section-header">
-          <span class="section-label animate-in">Contenidos</span>
-          <h2 class="section-title animate-in delay-1">Temas que podemos trabajar</h2>
-          <p class="section-subtitle animate-in delay-2">Adaptamos cada sesión a tus necesidades específicas</p>
+          <span class="section-label animate-in">FAQ</span>
+          <h2 class="section-title animate-in delay-1">Preguntas frecuentes</h2>
+          <p class="section-subtitle animate-in delay-2">Todo lo que necesitás saber antes de reservar</p>
         </div>
-        <div class="topics-categories">
-          <div class="topic-category animate-in delay-1">
-            <h3>Carrera</h3>
-            <div class="topic-item">Transición de dev a Tech Lead</div>
-            <div class="topic-item">Carrera profesional en IT</div>
-            <div class="topic-item">Entrevistas técnicas</div>
-            <div class="topic-item">Negociación salarial</div>
+        <div class="faq-list animate-in delay-1">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              ¿Es un curso o clases?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>No. No hay clases, módulos ni temario fijo. Es una mentoría 1:1: una hora de trabajo sobre tu objetivo, con diagnóstico, plan y action items concretos. Vos traés el material y ejecutás; yo pregunto, ordeno y te marco dónde estás salteando pasos.</p>
+            </div>
           </div>
-          <div class="topic-category animate-in delay-2">
-            <h3>Liderazgo</h3>
-            <div class="topic-item">Liderazgo de equipos técnicos</div>
-            <div class="topic-item">Comunicación con stakeholders</div>
-            <div class="topic-item">Gestión de proyectos técnicos</div>
-            <div class="topic-item">Metodologías ágiles (OKRs, Kanban)</div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              ¿Qué necesito preparar antes de la sesión?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Tu CV o LinkedIn, tu objetivo, qué te falta hoy y qué caminos consideraste. Si tenés código o un proyecto en curso, traelo: es lo que mejor muestra dónde estás parado.</p>
+            </div>
           </div>
-          <div class="topic-category animate-in delay-3">
-            <h3>Técnico</h3>
-            <div class="topic-item">Arquitectura de software</div>
-            <div class="topic-item">Decisiones de stack tecnológico</div>
-            <div class="topic-item">AWS y Cloud Architecture</div>
-            <div class="topic-item">Code review y buenas prácticas</div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              ¿Qué pasa si no puedo asistir en el horario acordado?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Sin problema. Coordinamos un nuevo horario por WhatsApp, Telegram o mail. Lo único que pido es avisarme con al menos 24 horas de anticipación para poder reorganizar la agenda.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              ¿Hay política de devolución?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Si al terminar la sesión sentís que no valió la pena, te devuelvo el 100% del dinero. Sin preguntas.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              ¿Por qué plataforma es la sesión?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Las sesiones son por Google Meet y quedan grabadas, así podés volver a verla cuando quieras. El link lo coordinamos por WhatsApp o mail una vez confirmado el pago.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              ¿Qué tan rápido respondés en el follow-up de 30 días?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Suelo responder el mismo día. Si es una consulta que requiere más tiempo para pensar bien la respuesta, te aviso y la tenés en 24 horas.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              ¿Las sesiones son solo en español?
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>No, también puedo hacer las sesiones en inglés si lo preferís. Avisame cuando coordinemos el horario.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
 
     <section class="cta-final">
       <div class="container">
@@ -1061,7 +1183,6 @@
         </div>
       </div>
     </section>
-
     <footer>
       <div class="container">
         <div class="footer-links">
@@ -1118,6 +1239,15 @@
         });
       }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
       document.querySelectorAll(".animate-in").forEach(function (el) { revealObs.observe(el); });
+
+      // Deep links: reveal what's already in view when landing on a hash
+      if (location.hash) {
+        window.addEventListener("load", function () {
+          document.querySelectorAll(".animate-in").forEach(function (el) {
+            if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("visible");
+          });
+        });
+      }
 
       // Card mouse spotlight
       document.querySelectorAll(".card").forEach(function (card) {
